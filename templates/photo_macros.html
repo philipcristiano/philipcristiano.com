@@ -4,11 +4,11 @@
     <a class="u-url no-underline" href="{{ page.permalink }}">
       {{<date_macros.posted_on date={page.date} />}}
     </a>
-    <div class="post_body flex e-content flex-wrap">
+    <div class="post_body e-content photo-gallery">
         {% for asset in page.assets -%}
           {%- if asset is matching(pat="[.](jpg|png)$") -%}
           {% set image = resize_image(path=asset, width=320, op="fit_width") %}
-          <img class="u-photo flex flex-wrap block" src="{{ image.url }}" />
+          <img class="u-photo" src="{{ image.url }}" />
           {%- endif %}
         {%- endfor %}
 

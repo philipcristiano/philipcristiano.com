@@ -1,4 +1,4 @@
 {% component photo(path) %}
 {% set image = resize_image(path=path, width=320, op="fit_width") %}
-<img class="u-photo flex flex-wrap block" src="{{ image.url }}" />
+<img class="u-photo" src="{{ image.url }}" />
 {% endcomponent photo %}

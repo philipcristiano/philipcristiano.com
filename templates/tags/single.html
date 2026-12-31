@@ -3,7 +3,7 @@
 {% block body %}
 
 {% for page in paginator.pages %}
-<div class="max-w-4xlg">
+<div class="page-content">
     {% if page.components | first == "likes"%}
      {{<like_macros.like page={page} />}}
     {% elif page.components | first == "notes"%}
@@ -27,7 +27,7 @@
     {% endif %}
 
 </div>
-<hr class="">
+<hr>
 {% endfor %}
 
 {% if paginator.previous %}

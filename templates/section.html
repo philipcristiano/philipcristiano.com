@@ -3,7 +3,7 @@
 {% block body %}
 
 {% for page in section.pages  %}
-<div class="max-w-4xlg post">
+<div class="page-content">
     {% if page.components | first == "notes"%}
      {{<note_macros.note page={page} />}}
     {% elif page.components | first == "photos"%}
@@ -18,7 +18,7 @@
      {{<reply_macros.reply page={page} />}}
     {% endif %}
 </div>
-<hr class="">
+<hr>
 
 {% endfor %}
 {% endblock %}

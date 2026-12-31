@@ -1,4 +1,4 @@
 {% component colocated_photo(path, page) %}
 {% set image = resize_image(path=page.colocated_path ~ path, width=320, op="fit_width") %}
-<img class="u-photo flex flex-wrap block" src="{{ image.url }}" />
+<img class="u-photo" src="{{ image.url }}" />
 {% endcomponent colocated_photo %}

@@ -22,26 +22,26 @@
 
 <body>
     <nav class="header">
-        <div class="flex lg:flex-1 m-3">
+        <div class="header-inner">
                 <div class="h-card">
-                  <a class="no-underline hover:no-underline font-extrabold m-3 text-2xl p-name u-url" href="/">{{ config.author }}</a>
+                  <a class="no-underline p-name u-url" href="/">{{ config.author }}</a>
                   <a class="u-photo" href="{{ get_url(path="/photos/me/me-2023.jpg", cachebust=true)}}"></a>
                 </div>
-                <span class="list-reset lg:flex justify-end flex-1 items-center">
-                    <span class=""><a class="no-underline" href="/about">About</a></span>
-                    <span class=""><a class="no-underline" href="/recommendations">Blog roll</a></span>
-                    <span class=""><a class="no-underline" href="/atom.xml">Feed</a></span>
-                    <span class=""><a class="no-underline" href="http://github.com/philipcristiano">Github</a></span>
+                <span class="nav-links">
+                    <span class="nav-link"><a class="no-underline" href="/about">About</a></span>
+                    <span class="nav-link"><a class="no-underline" href="/recommendations">Blog roll</a></span>
+                    <span class="nav-link"><a class="no-underline" href="/atom.xml">Feed</a></span>
+                    <span class="nav-link"><a class="no-underline" href="http://github.com/philipcristiano">Github</a></span>
                 </span>
         </div>
     </nav>
     <div class="body">
-        <div class="space"></div>
-        <div class="">
+        <div></div>
+        <div>
                 {% block body %}
                 {% endblock %}
         </div>
-        <div class="space"></div>
+        <div></div>
     </div>
     <div class="footer">
     </div>
