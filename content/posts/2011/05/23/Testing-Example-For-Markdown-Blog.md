@@ -22,20 +22,20 @@ HTML in the output directory.
 Since we want this to create the files on disk we will need to import os.path
 for some helper functions.
 
-{% highlight python %}
+```python
     import os.path
-{% endhighlight %}
+```
 
 Then we import the function we plan on testing.
 
-{% highlight python %}
+```python
     from markdown_processor import process_markdown
-{% endhighlight %}
+```
 
 From there we can begin by creating the test class that will handle all of our
 setup and our assertion.
 
-{% highlight python %}
+```python
     class WhenRunningProcessor(object):
 
         @classmethod
@@ -44,7 +44,7 @@ setup and our assertion.
             cls.target_dir = 'target_dir'
 
             process_markdown(cls.src_dir, cls.target_dir)
-{% endhighlight %}
+```
 
 This creates a class *WhenRunningProcessor* That inherits from object. Before
 each test case Nose allows us to run code to setup the test. In this case we
@@ -60,12 +60,12 @@ target_dir.
 
 Now we can write the acceptance test for this function
 
-{% highlight python %}
+```python
     def should_have_html_hello_world(self):
         file_path = os.path.join(self.target_dir, 'hello_world.html')
         content = open(file_path, 'r').read()
         assert '<p>Hello World!</p>' in content
-{% endhighlight %}
+```
 
 Our test is checking that the text '&lt;p&gt;Hello World!&lt;/p&gt;' is in a file in the
 output directory. This requires some fixture data in the source directory which
@@ -78,7 +78,7 @@ is read and then an assertion checking that the test exists.
 
 The whole test file will look like this:
 
-{% highlight python %}
+```python
     import os.path
 
     from markdown_processor import process_markdown
@@ -96,7 +96,7 @@ The whole test file will look like this:
             file_path = os.path.join(self.target_dir, 'hello_world.html')
             content = open(file_path, 'r').read()
             assert '<p>Hello World!</p>' in content
-{% endhighlight %}
+```
 
 # Unit Tests #
 In our unit tests we will test how we plan to implement this functionality. The
@@ -106,12 +106,12 @@ code works how we expected it to.
 
 First will will import everything we need for the test
 
-{% highlight python %}
+```python
     from dingus import Dingus, DingusTestCase
 
     from markdown_processor import process_markdown
     import markdown_processor as mod
-{% endhighlight %}
+```
 
 The dingus library provides us with a Dingus class which we will use to assert
 what our function is doing and the DingusTestCase will automatically isolate
@@ -123,7 +123,7 @@ make assertions about what goes on outside the function.
 Now we can setup a base class to use for our tests. This will hold the common
 elements we use for our tests.
 
-{% highlight python %}
+```python
     class BaseProcessing(DingusTestCase(process_markdown)):
 
         def setup(self):
@@ -135,7 +135,7 @@ elements we use for our tests.
             mod.os.path.splitext.return_value = ('hello_world', 'markdown')
 
             self.md = mod.markdown.Markdown()
-{% endhighlight %}
+```
 
 Our BaseProcessing class inherits from DingusTestCase while passing in our
 function. This will isolate our function and replace everything around it with
@@ -159,23 +159,23 @@ The last part is setting a shorter name for the Markdown instance.
 
 Of first test is to assert that we see if the target directory exists.
 
-{% highlight python %}
+```python
     def should_check_existance_of_target_dir(self):
         assert mod.os.path.calls('exists', self.target_dir)
-{% endhighlight %}
+```
 
 We will use os.path.exists to check. The assert uses the .calls method to see
 if os.path.exists was called with our target directory.
 
 Next will want to assert that a markdown instance is created
 
-{% highlight python %}
+```python
     def should_create_markdown_instance(self):
         assert mod.markdown.calls(
             'Markdown',
             extensions=['codehilite']
         ).once()
-{% endhighlight %}
+```
 
 This time we check that the object is called with the extension 'codehilite' and that
 it is only called once.
@@ -183,14 +183,14 @@ it is only called once.
 Now we need to get the files we plan on converting so we will use the os.listdir that uses
 our mocked return value.
 
-{% highlight python %}
+```python
     def should_find_markdown_files(self):
         assert mod.os.calls('listdir', self.src_dir)
-{% endhighlight %}
+```
 
 Finally we can test that our file is actually converted by markdown
 
-{% highlight python %}
+```python
     def should_join_source(self):
         assert mod.os.path.calls('join', self.src_dir, 'hello_world.markdown')
 
@@ -201,7 +201,7 @@ Finally we can test that our file is actually converted by markdown
         in_file = mod.os.path.join()
         out_file = mod.os.path.join()
         assert self.md.calls('convertFile', in_file, out_file)
-{% endhighlight %}
+```
 
 We first assert that our function properly creates the paths to use for the
 input and output files then calls markdown's convertFile function. The in_file
@@ -210,7 +210,7 @@ an object we can use to test with.
 
 Now that the tests are written we can add the classes to run them.
 
-{% highlight python %}
+```python
     class WhenProcessingMarkdown(BaseProcessing):
 
         def setup(self):
@@ -220,7 +220,7 @@ Now that the tests are written we can add the classes to run them.
 
         def should_create_target_directory(self):
             assert mod.os.calls('mkdir', self.target_dir)
-{% endhighlight %}
+```
 
 WhenProcessingMarkdown inherits from our BaseProcessing class including all of
 the test cases.  In our setup this time we want to make sure we run
@@ -233,7 +233,7 @@ that we try to create it.
 Because we need to test the other case where the directory already exists we
 create a new test class where that is true.
 
-{% highlight python %}
+```python
     class WhenProcessingMarkdownAndDirectoryExists(BaseProcessing):
 
         def setup(self):
@@ -243,7 +243,7 @@ create a new test class where that is true.
 
         def should_not_create_target_directory(self):
             assert not mod.os.calls('mkdir')
-{% endhighlight %}
+```
 
 This is very similar except that the exists() return value is True so we will
 want to assert that we do not call mkdir at all.
@@ -251,7 +251,7 @@ want to assert that we do not call mkdir at all.
 # Implementation #
 Our tests are complete and we can move on to our implementation.
 
-{% highlight python %}
+```python
     import os
 
     import markdown
@@ -269,7 +269,7 @@ Our tests are complete and we can move on to our implementation.
             in_file = os.path.join(src_dir, file)
             out_file = os.path.join(target_dir, name + '.html')
             md.convertFile(in_file, out_file)
-{% endhighlight %}
+```
 
 The implementation shouldn't be surprising after planning it out. Our function
 takes 2 arguments, possibly creates the target directory, then converts each

@@ -25,11 +25,11 @@ These are written first to tell us what we want from a feature. Usually these
 are structure as interaction stories of the [Cucumber](http://cukes.info/)
 variety.
 
-    {% highlight bash %}
+```bash
     When a customer has a list of subscribers
     And sends a message to the list
     The subscribers receive the message
-    {% endhighlight %}
+```
 
 A common example, definitely a feature you want working. The tests are a little
 more complicated than that, including assertions to make sure certain steps
@@ -49,21 +49,21 @@ These stories enumerate the states our models can occupy. When an event comes
 in from the queue it may be the first, a duplicate, or a re-fired event from a
 failed worker. A simplified case for sending an email that can be either :
 
-    {% highlight bash %}
+```bash
     New
     Trying to send
     Sending
     Sent
-    {% endhighlight %}
+```
 
 Our tests classes would cover the cases:
 
-    {% highlight bash %}
+```bash
     When sending a new email
     When sending an email that is trying to send
     When sending an email that is sending
     When sending a sent email
-    {% endhighlight %}
+```
 
 Once we have the tests we can figure out which states are possible to recover
 from. These cases are much more difficult to cover in acceptance tests. They
@@ -76,7 +76,7 @@ much as possible and isolating individual objects and functions. We use
 this point the feature is well defined and important test cases are covered, we
 can focus on how we want to solve them.
 
-    {% highlight bash %}
+```bash
     When sending an email
     If email is New
     Generate and send an email
@@ -84,7 +84,7 @@ can focus on how we want to solve them.
     When sending an email
     If email is Trying to send, Sending, or Sent
     Do not try and send the email
-    {% endhighlight %}
+```
 
 With tests of each size we gain greater confidence that our code is working and
 you can use them in a month when you forget how or why things were done this
