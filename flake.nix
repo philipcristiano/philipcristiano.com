@@ -20,5 +20,6 @@
             pkgs.zola
           ];
         };
-      });
+      })
+      // {sandboxPorts = [ 1111 ];}; # zola serve
 }
