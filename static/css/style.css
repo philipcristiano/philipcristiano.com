@@ -100,11 +100,6 @@ div.body {
     padding: 10px;
 }
 
-.post:last-child {
-    border-bottom: none;
-}
-
-
 a.no-underline {
     text-decoration: none;
 }
@@ -171,6 +166,14 @@ a.no-underline {
 
 .post_body a:hover {
     text-decoration: underline;
+}
+
+/* Keyboard focus visibility */
+a:focus-visible,
+.nav-link a:focus-visible {
+    outline: 2px solid #0066cc;
+    outline-offset: 2px;
+    border-radius: 2px;
 }
 
 .post_body strong {
