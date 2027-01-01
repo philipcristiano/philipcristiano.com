@@ -214,6 +214,43 @@ blockquote {
   padding: 0.5em 10px;
 }
 
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+}
+
+.pagination a {
+    color: #0066cc;
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #64748b;
+    border-radius: 0.25rem;
+    background-color: white;
+}
+
+.pagination a:hover {
+    text-decoration: underline;
+}
+
+.pagination .page-number {
+    color: #64748b;
+}
+
+@media (prefers-color-scheme: dark) {
+    .pagination a {
+        background-color: #32302f;
+        border-color: #665c54;
+        color: #83a598;
+    }
+
+    .pagination .page-number {
+        color: #a89984;
+    }
+}
+
 .footer {
     max-width: 1200px;
     margin: 2rem auto 1rem;
