@@ -21,5 +21,12 @@
           ];
         };
       })
-      // {sandboxPorts = [ 1111 ];}; # zola serve
+      // {sandboxPorts = [
+
+      1111 #zola serve
+
+      # firefox driver ports
+      2828
+      4444
+      ];};
 }
