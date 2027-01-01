@@ -40,6 +40,14 @@ nav.header {
     color: #0066cc;
 }
 
+.header .header-photo {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
+}
+
 .nav-links {
     display: flex;
     flex-wrap: wrap;

@@ -1,6 +1,6 @@
 {% component linked_full_photo(path, page) %}
 {% set image = resize_image(path=page.colocated_path ~ path, width=320, op="fit_width") %}
-<a href="{{page.path ~ path }} ">
-    <img class="u-photo" src="{{ image.url }}" />
+<a href="{{ page.path ~ path }}">
+    <img class="u-photo" src="{{ image.static_path | replace(from="static/", to="/") }}" />
 </a>
 {% endcomponent linked_full_photo %}
