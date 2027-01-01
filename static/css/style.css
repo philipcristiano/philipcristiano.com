@@ -72,6 +72,23 @@ div.body {
 
 }
 
+/* Grid items default to min-width:auto, which lets long unbreakable
+   content (URLs, log output) blow out the column. */
+div.body > div {
+    min-width: 0;
+}
+
+.post {
+    overflow-wrap: anywhere;
+}
+
+/* Likes/replies show raw URLs inline; make them wrap instead of overflow. */
+.u-like-of,
+.u-reply-of,
+a {
+    overflow-wrap: anywhere;
+}
+
 .h-feed {
     max-width: 100%;
 }
