@@ -3,9 +3,9 @@
 {% endcomponent short.webmention_reply %}
 
 {% component short.page_tags(page) %}
-<div>{% if page.taxonomies.tags %}<em>Filed under:</em>
+<div class="page-tags">{% if page.taxonomies.tags %}<em>Filed under:</em>
 {% for taxo in page.taxonomies.tags %}
-<a href="/tags/{{ taxo | replace(from="_", to="-") | replace(from=".", to="-") }}">{{ taxo }}</a>
+<a class="tag" href="/tags/{{ taxo | replace(from="_", to="-") | replace(from=".", to="-") }}">{{ taxo }}</a>
 {% endfor %}
 {% endif %}
 </div>
