@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{% block title -%}
-{% if paginator.current_index == 1 %}Homepage
-{% else %}Page - {{ paginator.current_index }}
-{%- endif %}
-{%- endblock  %}
+{%- block title -%}
+{%- if paginator.current_index == 1 -%}Homepage
+{%- else -%}Page - {{ paginator.current_index }}
+{%- endif -%}
+{%- endblock -%}
 
 {% block body %}
 

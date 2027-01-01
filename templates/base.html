@@ -1,10 +1,12 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 	<meta charset="utf-8" />
     <title>{{ config.title }} - {%block title %}{%endblock%}</title>
-	<meta name="description" content="">
+
+	<meta name="description" content="{% block description %}Personal site of {{ config.author }}: posts, notes, and photos on software, homelab, and more.{% endblock description %}">
 	<meta name="author" content="Philip Cristiano">
+	<link rel="icon" href="/favicon.ico" sizes="any">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
 	<link rel="stylesheet" href="/css/style.css" />
@@ -14,7 +16,7 @@
   <link rel="blogroll" type="text/xml" href="/opml" />
   <link rel="webmention" href="https://webmention.io/philipcristiano.com/webmention" />
 
-  <link href="https://github.com/philipcristiano" rel="me">
+  <link href="https://github.com/philipcristiano" rel="me" type="text/html">
   {% block header %}
   {% endblock %}
 
@@ -24,14 +26,14 @@
     <nav class="header">
         <div class="header-inner">
                 <div class="h-card">
-                  <a class="no-underline p-name u-url" href="/">{{ config.author }}</a>
+                  <h1 class="site-title"><a class="no-underline p-name u-url" href="/">{{ config.author }}</a></h1>
                   <a class="u-photo" href="{{ get_url(path="/photos/me/me-2023.jpg", cachebust=true)}}"><img class="header-photo" src="/photos/me/me-2023.jpg" alt="{{ config.author }}" /></a>
                 </div>
                 <span class="nav-links">
                     <span class="nav-link"><a class="no-underline" href="/about">About</a></span>
                     <span class="nav-link"><a class="no-underline" href="/recommendations">Blog roll</a></span>
                     <span class="nav-link"><a class="no-underline" href="/atom.xml">Feed</a></span>
-                    <span class="nav-link"><a class="no-underline" href="http://github.com/philipcristiano">Github</a></span>
+                    <span class="nav-link"><a class="no-underline" href="https://github.com/philipcristiano" rel="me">Github</a></span>
                 </span>
         </div>
     </nav>
@@ -43,8 +45,11 @@
         </div>
         <div></div>
     </div>
-    <div class="footer">
-    </div>
+    <footer class="footer">
+        <p>© {{ config.author }} ·
+        <a href="/atom.xml">feed</a> ·
+        <a href="/opml">blogroll</a></p>
+    </footer>
 
 </body>
 </html>
