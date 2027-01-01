@@ -28,16 +28,33 @@ nav.header {
     flex: 1;
 }
 
+.header .site-title {
+    display: inline;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0.75rem;
+}
+
 .header .h-card a {
     text-decoration: none;
+    color: #333;
+}
+
+.header .site-title a {
     font-weight: 800;
     font-size: 1.5rem;
-    color: #333;
-    margin: 0.75rem;
 }
 
 .header .h-card a:hover {
     color: #0066cc;
+}
+
+.header .header-photo {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    object-fit: cover;
+    vertical-align: middle;
 }
 
 .nav-links {
@@ -99,11 +116,6 @@ a {
     margin-top: 10px;
     padding: 10px;
 }
-
-.post:last-child {
-    border-bottom: none;
-}
-
 
 a.no-underline {
     text-decoration: none;
@@ -173,6 +185,14 @@ a.no-underline {
     text-decoration: underline;
 }
 
+/* Keyboard focus visibility */
+a:focus-visible,
+.nav-link a:focus-visible {
+    outline: 2px solid #0066cc;
+    outline-offset: 2px;
+    border-radius: 2px;
+}
+
 .post_body strong {
     font-weight: 600;
 }
@@ -214,6 +234,51 @@ blockquote {
   padding: 0.5em 10px;
 }
 
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.5rem 0;
+    font-size: 0.9rem;
+}
+
+.pagination a {
+    color: #0066cc;
+    text-decoration: none;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #64748b;
+    border-radius: 0.25rem;
+    background-color: white;
+}
+
+.pagination a:hover {
+    text-decoration: underline;
+}
+
+.pagination .page-number {
+    color: #64748b;
+}
+
+@media (prefers-color-scheme: dark) {
+    .pagination a {
+        background-color: #32302f;
+        border-color: #665c54;
+        color: #83a598;
+    }
+
+    .pagination .page-number {
+        color: #a89984;
+    }
+}
+
+.footer {
+    max-width: 1200px;
+    margin: 2rem auto 1rem;
+    padding: 0 1rem;
+    font-size: 0.85rem;
+    color: #64748b;
+}
+
 /* Responsive adjustments */
 @media (max-width: 768px) {
 
@@ -246,6 +311,56 @@ blockquote {
 }
 
 
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    body {
+        color: #e2e2e3;
+        background-color: #1d2021;
+    }
+
+    nav.header {
+        background-color: #282828;
+    }
+
+    .header .h-card a,
+    .nav-link a {
+        color: #e2e2e3;
+    }
+
+    .header .h-card a:hover,
+    .nav-link a:hover {
+        color: #83a598;
+    }
+
+    .nav-link {
+        background-color: #32302f;
+        border-color: #665c54;
+    }
+
+    .post {
+        background-color: #282828;
+    }
+
+    .posted_on,
+    .post_body a {
+        color: #83a598;
+    }
+
+    .post_body code {
+        background-color: #32302f;
+    }
+
+    .post_body pre {
+        background-color: #282828;
+        border-left-color: #504945;
+    }
+
+    blockquote {
+        background: #282828;
+        border-left-color: #504945;
+    }
+}
 
 /* Zola */
 

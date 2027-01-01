@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
-{% block title -%}
-{% if paginator.current_index == 1 %}Homepage
-{% else %}Page - {{ paginator.current_index }}
-{%- endif %}
-{%- endblock  %}
+{%- block title -%}
+{%- if paginator.current_index == 1 -%}Homepage
+{%- else -%}Page - {{ paginator.current_index }}
+{%- endif -%}
+{%- endblock -%}
 
 {% block body %}
 
@@ -35,12 +35,16 @@
 </div>
 {% endfor %}
 
-{% if paginator.previous %}
-  <a class="previous" href="{{ paginator.previous }}">‹ Previous</a>
-{% endif %}
-
-{% if paginator.next %}
-  <a class="next" href="{{ paginator.next }}">Next ›</a>
+{% if paginator.previous or paginator.next %}
+<nav class="pagination" aria-label="Pagination">
+  {% if paginator.previous %}
+  <a class="previous" href="{{ paginator.previous }}">‹ Newer</a>
+  {% endif %}
+  <span class="page-number">Page {{ paginator.current_index }} of {{ paginator.number_pagers }}</span>
+  {% if paginator.next %}
+  <a class="next" href="{{ paginator.next }}">Older ›</a>
+  {% endif %}
+</nav>
 {% endif %}
 
 {% endblock %}

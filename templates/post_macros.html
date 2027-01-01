@@ -15,7 +15,7 @@
 {% component post_macros.post_summary(page) %}
 <div class="post h-entry">
     <a href="/" class="u-author"></a>
-    <h1><a class="u-url p-name" href="{{ post.permalink }}">{{ page.title }}</a></h1>
+    <h2><a class="u-url p-name" href="{{ page.permalink }}">{{ page.title }}</a></h2>
 
     <div >
       {{<date_macros.posted_on date={page.date} />}}
