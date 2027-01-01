@@ -9,7 +9,7 @@ At the end of 2024 my family started a project to remove natural gas / methane s
 
 The contractor mounted the outdoor unit on the wall of our house in a side alley that kept it out of the way.
 
-{{ colocated_photo(path="wall-mounted.jpeg") }}
+{{<colocated_photo path="wall-mounted.jpeg" page={page} />}}
 
 This helps save space on the ground and mounting a couple feet above ground gives space for the condensate to drain when in the unit is heating our house. This does not help when the unit is a source of vibration and with the mounting causes structural vibrations in my house.
 
@@ -17,12 +17,12 @@ This helps save space on the ground and mounting a couple feet above ground give
 
 Pads (the blue/black pieces) were placed in the mounting to help address the issue.
 
-{{ colocated_photo(path="wall-mount.jpeg") }}
+{{<colocated_photo path="wall-mount.jpeg" page={page} />}}
 
 They... might have helped. It's hard to say, I don't really have the tools to measure structural vibration. They did not help enough to avoid driving me crazy every time the compressor started.
 
 What did solve the problem was moving the mounting to the ground.
 
-{{ colocated_photo(path="ground-mount.jpeg") }}
+{{<colocated_photo path="ground-mount.jpeg" page={page} />}}
 
 This addressed the structural vibration issues to the point that I could no longer feel anything in my house.

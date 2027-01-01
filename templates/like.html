@@ -1,6 +1,4 @@
 {% extends "base.html" %}
-{% import "like_macros.html" as like_macros %}
-{% import "short.html" as short %}
 
 
 {% block header %}
@@ -9,6 +7,6 @@
 
 {% block body %}
 
-{{ like_macros::like(page=page) }}
-{{ short::webmention_reply() }}
+{{<like_macros.like page={page} />}}
+{{<short.webmention_reply />}}
 {% endblock %}

@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ lang }}">
     <title>{{ config.title }}
     {%- if term %} - {{ term.name }}
-    {%- elif section.title %} - {{ section.title }}
+    {%- elif section is defined and section.title %} - {{ section.title }}
     {%- endif -%}
     </title>
     {%- if config.description %}
@@ -10,21 +10,22 @@
     {%- endif %}
     <link href="{{ feed_url | safe }}" rel="self" type="application/atom+xml"/>
     <link href="
-      {%- if section -%}
+      {%- if section is defined -%}
         {{ section.permalink | escape_xml | safe }}
       {%- else -%}
         {{ config.base_url | escape_xml | safe }}
       {%- endif -%}
     "/>
-    <updated>{{ last_updated | date(format="%+") }}</updated>
+    <updated>{{ last_updated | date(format="%Y-%m-%dT%H:%M:%SZ") }}</updated>
     <id>{{ feed_url | safe }}</id>
-    {%- for page in pages | slice(end=config.extra.number_feed_items) %}
+    {%- for page in pages %}
+    {%- if loop.index0 >= config.extra.number_feed_items %}{% break %}{% endif %}
     <entry xml:lang="{{ page.lang }}">
         <title>
-        {%- if page.components.0 == "recommendations" -%}Added recommendation: {% endif -%}
+        {%- if page.components | first == "recommendations" -%}Added recommendation: {% endif -%}
         {{ page.title }}</title>
-        <published>{{ page.date | date(format="%+") }}</published>
-        <updated>{{ page.updated | default(value=page.date) | date(format="%+") }}</updated>
+        <published>{{ page.date | date(format="%Y-%m-%dT%H:%M:%SZ") }}</published>
+        <updated>{% if page.updated %}{{ page.updated | date(format="%Y-%m-%dT%H:%M:%SZ") }}{% else %}{{ page.date | date(format="%Y-%m-%dT%H:%M:%SZ") }}{% endif %}</updated>
         <author>
           <name>
             {%- if page.authors -%}
@@ -52,15 +53,15 @@
             </p>
         {% endfilter %}
         {%- endif -%}
-        {% if page.components.0 == "recommendations" -%}
+        {% if page.components | first == "recommendations" -%}
         {% filter escape_xml %}
           <a href="{{page.extra.url}}">{{page.title}}</a> - <a href="{{page.extra.feed}}">Feed</a>
         {% endfilter %}
         {% if page.extra.end_date %} No longer recommended as of {{ page.extra.end_date}} {% endif %}
         {%- endif -%}
-        {% if page.components.0 == "photos" -%}
+        {% if page.components | first == "photos" -%}
           {% for asset in page.assets -%}
-            {%- if asset is matching("[.](jpg|png)$") -%}
+            {%- if asset is matching(pat="[.](jpg|png)$") -%}
             {% set image = resize_image(path=asset, width=320, op="fit_width") %}
             &lt;img src=&quot;{{ image.url }}&quot; /&gt;
             {%- endif %}

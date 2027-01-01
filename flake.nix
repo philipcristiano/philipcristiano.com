@@ -14,10 +14,12 @@
 
       in
       {
-        devShell = pkgs.mkShell {
+        devShells.default = pkgs.mkShell {
           buildInputs = [
+            pkgs.gnumake
             pkgs.zola
           ];
         };
-      });
+      })
+      // {sandboxPorts = [ 1111 ];}; # zola serve
 }

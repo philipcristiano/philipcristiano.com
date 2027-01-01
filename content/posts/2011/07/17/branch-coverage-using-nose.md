@@ -19,10 +19,10 @@ the _.coveragerc_ file to enable it.
 
 In _.coveragerc_ simply put
 
-{% highlight bash %}
+```bash
     [run]
     branch = True
-{% endhighlight %}
+```
 
 And next time you run Nose with coverage you'll have branch coverage too! I was
 finally reminded about this when coming across the [Test Coverage

@@ -9,10 +9,12 @@ As I start [working with webmentions](@/posts/2024/2024-02-04-webmentions.md) I 
 Adding this as a step post-release
 
 ```yaml
+{% raw %}
 - name: Send Webmentions
   run: |
     npm install @remy/webmention
     npx webmention ${{ secrets.WEBMENTION_TARGET_URL }} --limit=0 --send
+{% endraw %}
 ```
 
 In my pull-requests I have a variation of this, removing `--send` and using the temporary Netlify URL for the PR so I can see what webmentions would be sent.

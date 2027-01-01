@@ -1,5 +1,4 @@
 {% extends "base.html" %}
-{% import "photo_macros.html" as photo_macros %}
 
 {% block header %}
     <link rel="canonical" href="{{config.base_url}}{{page.path}}">
@@ -7,5 +6,5 @@
 
 {% block body %}
 
-{{ photo_macros::gallery(page=page) }}
+{{<photo_macros.gallery page={page} />}}
 {% endblock %}

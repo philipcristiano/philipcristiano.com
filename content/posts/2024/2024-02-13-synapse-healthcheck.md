@@ -9,7 +9,9 @@ A part I've started to address recently is the ineffectiveness of the [healthche
 I've worked around this with a healthcheck script that will probe the Synapse API
 
 ```bash
+{% raw %}
 curl -fv http://127.0.0.1:{{ PORT }}/_matrix/client/v3/publicRooms -H "Authorization: Bearer {{ TOKEN }}"
+{% endraw %}
 ```
 
 The `TOKEN` needs to be a [user token](https://webapps.stackexchange.com/questions/131056/how-to-get-an-access-token-for-element-riot-matrix) which also gives this a bootstrapping problem where this check can only be in place after the server works. And a user changing their password will invalidate this token and take the server offline...

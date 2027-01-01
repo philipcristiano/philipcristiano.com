@@ -1,9 +1,8 @@
-{% import "date_macros.html" as date_macros %}
-{% macro recommendation(page) %}
+{% component recommendation_macros.recommendation(page) %}
 <div class="post h-entry">
     <a href="/" class="u-author"></a>
     <a class="u-url no-underline" href="{{ page.permalink }}">
-      {{ date_macros::posted_on(date=page.date) }}
+      {{<date_macros.posted_on date={page.date} />}}
     </a>
     <div class="post_body e-content">
       <p> Added recommendation for
@@ -12,4 +11,4 @@
     </div>
 
 </div>
-{% endmacro post %}
+{% endcomponent recommendation_macros.recommendation %}

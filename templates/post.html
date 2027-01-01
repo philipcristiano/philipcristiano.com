@@ -1,6 +1,4 @@
 {% extends "base.html" %}
-{% import "post_macros.html" as post_macros %}
-{% import "short.html" as short %}
 
 {% block header %}
     <link rel="canonical" href="{{config.base_url}}{{page.path}}">
@@ -9,7 +7,7 @@
 {% block title %}{{page.title}}{% endblock title %}
 {% block body %}
 
-{{ post_macros::post(page=page) }}
-{{ short::webmention_reply() }}
+{{<post_macros.post page={page} />}}
+{{<short.webmention_reply />}}
 
 {% endblock %}
