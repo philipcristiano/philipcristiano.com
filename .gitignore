@@ -17,3 +17,4 @@ output/
 .s3cfg
 /deps
 /.erlang.mk
+PROGRESS.md
